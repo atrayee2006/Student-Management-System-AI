@@ -74,3 +74,8 @@ Extended profile fields (`student_code`, `dob`, `gender`, `program`, `gpa`, `att
    python app.py
    ```
    Open `http://127.0.0.1:5000` and sign in with `DEFAULT_ADMIN_EMAIL` and `DEFAULT_ADMIN_PASSWORD` from `.env`.
+## 🌐 Live Demo
+
+🚀 **Live Website:**https://student-management-system-ai.onrender.com
+
+Click the link above to explore the Student Management System.
