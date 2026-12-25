@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — EduCore Student Management System</title>
+  <link rel="stylesheet" href="../../static/css/reset.css" />
+  <link rel="stylesheet" href="../../static/css/variables.css" />
+  <link rel="stylesheet" href="../../static/css/components.css" />
+  <link rel="stylesheet" href="../../static/css/pages/auth.css" />
+</head>
+<body>
+  <main class="auth-page">
+    <!-- Left Academic Branding Hero -->
+    <section class="auth-hero" aria-label="About EduCore">
+      <div class="auth-hero-brand">
+        <div class="brand-logo" style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#6366f1,#4f46e5);display:grid;place-items:center;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/></svg>
+        </div>
+        <div>
+          <div style="font-size:18px;font-weight:800;letter-spacing:-0.02em;">EduCore</div>
+          <div style="font-size:12px;color:#cbd5e1;">University Management Suite</div>
+        </div>
+      </div>
+
+      <div class="auth-hero-body">
+        <div class="auth-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Academic Year 2026–2027 Portal
+        </div>
+        <h1>Manage students, academics &amp; insights in one place.</h1>
+        <p>A modern, role-ready student management platform built for universities to streamline enrollment, attendance tracking, grading, and institutional reporting.</p>
+
+        <div class="auth-features">
+          <div class="auth-feature">
+            <div class="auth-feature-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <span>Complete Student Lifecycle &amp; Enrollment Records</span>
+          </div>
+          <div class="auth-feature">
+            <div class="auth-feature-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+            </div>
+            <span>Real-time Attendance Marking &amp; Gradebook Analytics</span>
+          </div>
+          <div class="auth-feature">
+            <div class="auth-feature-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <span>Structured for Python Flask &amp; MySQL Integration</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-stats">
+        <div>
+          <div class="auth-stat-value">12K+</div>
+          <div class="auth-stat-label">Active Students</div>
+        </div>
+        <div>
+          <div class="auth-stat-value">180+</div>
+          <div class="auth-stat-label">Academic Courses</div>
+        </div>
+        <div>
+          <div class="auth-stat-value">94.2%</div>
+          <div class="auth-stat-label">Avg. Attendance</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Sign-In Form -->
+    <section class="auth-main">
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <h2>Welcome back</h2>
+          <p>Sign in with your university administrator or student credentials.</p>
+        </div>
+
+        <div id="loginAlert" class="alert alert-danger" style="display:none;" role="alert"></div>
+
+        <form id="loginForm" class="auth-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Email Address <span class="required">*</span></label>
+            <div class="input-with-icon">
+              <svg class="input-icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <input id="loginEmail" name="email" type="email" class="form-control" placeholder="admin@educore.edu" autocomplete="email" required />
+            </div>
+            <span class="form-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Password <span class="required">*</span></label>
+            <div class="input-with-icon has-right">
+              <svg class="input-icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input id="loginPassword" name="password" type="password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required />
+              <button type="button" class="input-action-right" data-password-toggle="loginPassword" aria-label="Show password">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <span class="form-error"></span>
+          </div>
+
+          <div class="auth-row">
+            <label class="form-check">
+              <input id="rememberMe" type="checkbox" class="checkbox" />
+              <span>Keep me signed in</span>
+            </label>
+            <a href="#" class="auth-link" onclick="event.preventDefault();EduUI.showToast('Password Reset','Contact your IT admin or use the demo account below.','info');">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" style="margin-top:6px;">
+            Sign In to Dashboard
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </form>
+
+        <div class="auth-divider">OR USE DEMO ACCESS</div>
+
+        <div class="demo-box">
+          <div>
+            <strong>Administrator Sign-In</strong>
+            <span>Use your configured <code>DEFAULT_ADMIN_EMAIL</code> &amp; password from <code>.env</code></span>
+          </div>
+          <button type="button" id="fillDemoBtn" class="btn btn-sm btn-primary">Fill Email</button>
+        </div>
+
+        <p class="auth-footer-note">
+          New student enrolling this semester?
+          <a href="register.html" class="auth-link">Create Student Account</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../static/js/store.js"></script>
+  <script src="../../static/js/api.js"></script>
+  <script src="../../static/js/validation.js"></script>
+  <script src="../../static/js/main.js"></script>
+  <script src="../../static/js/pages/auth.js"></script>
+</body>
+</html>

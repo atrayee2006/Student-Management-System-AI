@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courses — EduCore Student Management System</title>
+  <link rel="stylesheet" href="../../static/css/reset.css" />
+  <link rel="stylesheet" href="../../static/css/variables.css" />
+  <link rel="stylesheet" href="../../static/css/layout.css" />
+  <link rel="stylesheet" href="../../static/css/components.css" />
+  <link rel="stylesheet" href="../../static/css/pages/students.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <a href="../dashboard/index.html" class="brand-link">
+          <div class="brand-logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/></svg></div>
+          <div class="brand-text"><span class="brand-name">EduCore</span><span class="brand-sub">Admin Portal</span></div>
+        </a>
+        <button id="sidebarClose" type="button" class="sidebar-close-btn" aria-label="Close navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Overview</div>
+          <a href="../dashboard/index.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg><span>Dashboard</span></a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Management</div>
+          <a href="../students/list.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Students</span><em id="sidebarStudentCount" class="nav-badge" style="font-style:normal;">0</em></a>
+          <a href="../students/form.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg><span>Add Student</span></a>
+          <a href="../faculty/list.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Faculty</span></a>
+          <a href="list.html" class="nav-link active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Courses</span></a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Academics</div>
+          <a href="../attendance/mark.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="m9 16 2 2 4-4"/></svg><span>Attendance</span></a>
+          <a href="../grades/manage.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg><span>Grades &amp; Results</span></a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="../auth/login.html" class="nav-link logout-link" data-logout-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Sign Out</span></a>
+      </div>
+    </aside>
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebarToggle" type="button" class="sidebar-toggle" aria-label="Toggle sidebar"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+          <div class="topbar-title-wrap">
+            <div class="topbar-title">Courses</div>
+            <div class="topbar-breadcrumb"><a href="../dashboard/index.html">Dashboard</a> &rsaquo; Course Catalog</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button id="addCourseBtn" type="button" class="btn btn-sm btn-primary">+ Add Course</button>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-heading">Course Catalog</h1>
+            <p class="page-subtitle">Browse, create, and update university courses across departments.</p>
+          </div>
+          <div class="filter-group">
+            <div class="search-box" style="min-width:220px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="courseSearch" type="search" placeholder="Search courses..." />
+            </div>
+            <select id="courseDeptFilter" class="form-control form-control-sm" style="width:auto;">
+              <option value="">All Departments</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Data Science">Data Science</option>
+              <option value="Electrical Engineering">Electrical Engineering</option>
+              <option value="Mechanical Engineering">Mechanical Engineering</option>
+              <option value="Business Administration">Business Administration</option>
+            </select>
+          </div>
+        </div>
+
+        <section id="coursesGrid" class="entity-grid"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Course Modal -->
+  <div id="courseModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="courseModalTitle" class="modal-title">Add New Course</h2>
+        <button type="button" class="btn-icon" data-modal-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <form id="courseModalForm">
+        <input id="courseId" type="hidden" />
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="courseCode">Course Code</label>
+              <input id="courseCode" class="form-control" placeholder="e.g. CS401" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="courseCredits">Credits</label>
+              <input id="courseCredits" type="number" min="1" max="6" value="4" class="form-control" required />
+            </div>
+            <div class="form-group col-span-2">
+              <label class="form-label" for="courseTitle">Course Title</label>
+              <input id="courseTitle" class="form-control" placeholder="e.g. Cloud Computing" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="courseDept">Department</label>
+              <select id="courseDept" class="form-control">
+                <option value="Computer Science">Computer Science</option>
+                <option value="Data Science">Data Science</option>
+                <option value="Electrical Engineering">Electrical Engineering</option>
+                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                <option value="Business Administration">Business Administration</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="courseSemester">Semester</label>
+              <input id="courseSemester" type="number" min="1" max="8" value="6" class="form-control" />
+            </div>
+            <div class="form-group col-span-2">
+              <label class="form-label" for="courseFaculty">Assigned Faculty</label>
+              <input id="courseFaculty" class="form-control" placeholder="Dr. Name" required />
+            </div>
+            <div class="form-group col-span-2">
+              <label class="form-label" for="courseSchedule">Schedule</label>
+              <input id="courseSchedule" class="form-control" placeholder="Mon, Wed • 10:00 AM" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Course</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../../static/js/store.js"></script>
+  <script src="../../static/js/api.js"></script>
+  <script src="../../static/js/main.js"></script>
+  <script src="../../static/js/pages/courses.js"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration — EduCore Student Management System</title>
+  <link rel="stylesheet" href="../../static/css/reset.css" />
+  <link rel="stylesheet" href="../../static/css/variables.css" />
+  <link rel="stylesheet" href="../../static/css/components.css" />
+  <link rel="stylesheet" href="../../static/css/pages/auth.css" />
+</head>
+<body>
+  <main class="auth-page">
+    <!-- Left Branding Panel -->
+    <section class="auth-hero" aria-label="Student Onboarding">
+      <div class="auth-hero-brand">
+        <div class="brand-logo" style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#6366f1,#4f46e5);display:grid;place-items:center;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/></svg>
+        </div>
+        <div>
+          <div style="font-size:18px;font-weight:800;letter-spacing:-0.02em;">EduCore</div>
+          <div style="font-size:12px;color:#cbd5e1;">Student Enrollment Portal</div>
+        </div>
+      </div>
+
+      <div class="auth-hero-body">
+        <div class="auth-pill">Self-Service Registration</div>
+        <h1>Begin your academic journey in minutes.</h1>
+        <p>Complete your student profile to automatically receive a University ID, access enrolled courses, track attendance, and view semester results.</p>
+
+        <div class="auth-features">
+          <div class="auth-feature">
+            <div class="auth-feature-icon">1</div>
+            <span>Instant University Student ID assignment</span>
+          </div>
+          <div class="auth-feature">
+            <div class="auth-feature-icon">2</div>
+            <span>Synced immediately with the Admin Student Directory</span>
+          </div>
+          <div class="auth-feature">
+            <div class="auth-feature-icon">3</div>
+            <span>Real-time validation &amp; password strength check</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-stats">
+        <div>
+          <div class="auth-stat-value">5</div>
+          <div class="auth-stat-label">Departments</div>
+        </div>
+        <div>
+          <div class="auth-stat-value">24/7</div>
+          <div class="auth-stat-label">Portal Access</div>
+        </div>
+        <div>
+          <div class="auth-stat-value">100%</div>
+          <div class="auth-stat-label">Digital Records</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Registration Form -->
+    <section class="auth-main">
+      <div class="auth-card auth-card-wide">
+        <div class="auth-card-header">
+          <h2>Student Registration</h2>
+          <p>Fill in your academic and personal details to enroll with EduCore.</p>
+        </div>
+
+        <div id="registerAlert" class="alert alert-danger" style="display:none;" role="alert"></div>
+
+        <form id="registerForm" class="auth-form" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="regFullName">Full Name <span class="required">*</span></label>
+              <input id="regFullName" type="text" class="form-control" placeholder="e.g. Kabir Malhotra" required />
+              <span class="form-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regStudentId">Assigned Student ID</label>
+              <input id="regStudentId" type="text" class="form-control" readonly style="background:var(--color-bg-subtle);font-weight:600;color:var(--color-primary);" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regEmail">University Email <span class="required">*</span></label>
+              <input id="regEmail" type="email" class="form-control" placeholder="kabir.m@educore.edu" required />
+              <span class="form-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regPhone">Phone Number</label>
+              <input id="regPhone" type="tel" class="form-control" placeholder="+91 98765 00000" />
+              <span class="form-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regDepartment">Department <span class="required">*</span></label>
+              <select id="regDepartment" class="form-control" required>
+                <option value="">Select department</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Data Science">Data Science</option>
+                <option value="Electrical Engineering">Electrical Engineering</option>
+                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                <option value="Business Administration">Business Administration</option>
+              </select>
+              <span class="form-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regSemester">Semester <span class="required">*</span></label>
+              <select id="regSemester" class="form-control">
+                <option value="1">Semester 1</option>
+                <option value="2">Semester 2</option>
+                <option value="3">Semester 3</option>
+                <option value="4">Semester 4</option>
+                <option value="5">Semester 5</option>
+                <option value="6">Semester 6</option>
+                <option value="7">Semester 7</option>
+                <option value="8">Semester 8</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regGender">Gender</label>
+              <select id="regGender" class="form-control">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other / Prefer not to say</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regDob">Date of Birth</label>
+              <input id="regDob" type="date" class="form-control" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regPassword">Create Password <span class="required">*</span></label>
+              <div class="input-with-icon has-right">
+                <svg class="input-icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input id="regPassword" type="password" class="form-control" placeholder="Min. 8 characters" required />
+                <button type="button" class="input-action-right" data-password-toggle="regPassword" aria-label="Show password">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <div class="password-strength" aria-hidden="true">
+                <span class="strength-bar"></span>
+                <span class="strength-bar"></span>
+                <span class="strength-bar"></span>
+                <span class="strength-bar"></span>
+              </div>
+              <span id="strengthLabel" class="strength-label">Enter at least 8 characters</span>
+              <span class="form-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regConfirmPassword">Confirm Password <span class="required">*</span></label>
+              <input id="regConfirmPassword" type="password" class="form-control" placeholder="Re-enter password" required />
+              <span class="form-error"></span>
+            </div>
+          </div>
+
+          <label class="form-check" style="margin-top:4px;">
+            <input id="regTerms" type="checkbox" class="checkbox" />
+            <span>I confirm that the provided information is accurate and agree to the University Portal Terms.</span>
+          </label>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" style="margin-top:6px;">
+            Complete Student Registration
+          </button>
+        </form>
+
+        <p class="auth-footer-note">
+          Already have an account?
+          <a href="login.html" class="auth-link">Back to Sign In</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../static/js/store.js"></script>
+  <script src="../../static/js/api.js"></script>
+  <script src="../../static/js/validation.js"></script>
+  <script src="../../static/js/main.js"></script>
+  <script src="../../static/js/pages/auth.js"></script>
+</body>
+</html>

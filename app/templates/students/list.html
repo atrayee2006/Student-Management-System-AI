@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Directory — EduCore Student Management System</title>
+  <link rel="stylesheet" href="../../static/css/reset.css" />
+  <link rel="stylesheet" href="../../static/css/variables.css" />
+  <link rel="stylesheet" href="../../static/css/layout.css" />
+  <link rel="stylesheet" href="../../static/css/components.css" />
+  <link rel="stylesheet" href="../../static/css/pages/students.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <a href="../dashboard/index.html" class="brand-link">
+          <div class="brand-logo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/></svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">EduCore</span>
+            <span class="brand-sub">Admin Portal</span>
+          </div>
+        </a>
+        <button id="sidebarClose" type="button" class="sidebar-close-btn" aria-label="Close navigation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Overview</div>
+          <a href="../dashboard/index.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            <span>Dashboard</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Management</div>
+          <a href="list.html" class="nav-link active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Students</span>
+            <em id="sidebarStudentCount" class="nav-badge" style="font-style:normal;">0</em>
+          </a>
+          <a href="form.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+            <span>Add Student</span>
+          </a>
+          <a href="../faculty/list.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Faculty</span>
+          </a>
+          <a href="../courses/list.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span>Courses</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Academics</div>
+          <a href="../attendance/mark.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+            <span>Attendance</span>
+          </a>
+          <a href="../grades/manage.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Grades &amp; Results</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user-avatar" data-user-initials>EV</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name" data-user-name>Dr. Eleanor Vance</div>
+            <div class="sidebar-user-role" data-user-role>Admin</div>
+          </div>
+        </div>
+        <a href="../auth/login.html" class="nav-link logout-link" data-logout-btn>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Sign Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebarToggle" type="button" class="sidebar-toggle" aria-label="Toggle sidebar">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="topbar-title-wrap">
+            <div class="topbar-title">Students</div>
+            <div class="topbar-breadcrumb"><a href="../dashboard/index.html">Dashboard</a> &rsaquo; Student Directory</div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="dropdown">
+            <button type="button" class="icon-btn" data-dropdown-toggle="notifDropdown" aria-label="Notifications">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span id="notifDot" class="notif-dot"></span>
+            </button>
+            <div id="notifDropdown" class="dropdown-menu notif-menu">
+              <div class="dropdown-header">
+                <strong style="font-size:13px;">Notifications</strong>
+                <button id="markAllReadBtn" type="button" style="font-size:12px;color:var(--color-primary);font-weight:600;">Mark all read</button>
+              </div>
+              <div id="notifList" class="notif-list"></div>
+            </div>
+          </div>
+
+          <div class="dropdown">
+            <button type="button" class="profile-btn" data-dropdown-toggle="profileDropdown">
+              <div class="profile-avatar" data-user-initials>EV</div>
+              <span class="profile-name" data-user-name>Dr. Eleanor Vance</span>
+            </button>
+            <div id="profileDropdown" class="dropdown-menu">
+              <a href="../dashboard/index.html" class="dropdown-item">Dashboard</a>
+              <div class="dropdown-divider"></div>
+              <a href="../auth/login.html" class="dropdown-item danger" data-logout-btn>Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-heading">Student Management</h1>
+            <p id="studentsCountSubtitle" class="page-subtitle">Search, filter, edit, or delete enrolled student records.</p>
+          </div>
+          <div class="page-actions">
+            <button id="exportCsvBtn" type="button" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export CSV
+            </button>
+            <a href="form.html" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Student
+            </a>
+          </div>
+        </div>
+
+        <section class="card">
+          <!-- Search & Filter Toolbar -->
+          <div class="table-toolbar">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="studentSearch" type="search" placeholder="Search by name, ID, email or department..." />
+              <button id="searchClearBtn" type="button" class="search-clear" aria-label="Clear search">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+
+            <div class="filter-group">
+              <select id="filterDepartment" class="form-control form-control-sm" style="width:auto;" aria-label="Filter by department">
+                <option value="">All Departments</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Data Science">Data Science</option>
+                <option value="Electrical Engineering">Electrical Engineering</option>
+                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                <option value="Business Administration">Business Administration</option>
+              </select>
+
+              <select id="filterSemester" class="form-control form-control-sm" style="width:auto;" aria-label="Filter by semester">
+                <option value="">All Semesters</option>
+                <option value="1">Sem 1</option>
+                <option value="2">Sem 2</option>
+                <option value="3">Sem 3</option>
+                <option value="4">Sem 4</option>
+                <option value="5">Sem 5</option>
+                <option value="6">Sem 6</option>
+                <option value="7">Sem 7</option>
+                <option value="8">Sem 8</option>
+              </select>
+
+              <select id="filterStatus" class="form-control form-control-sm" style="width:auto;" aria-label="Filter by status">
+                <option value="">All Status</option>
+                <option value="Active">Active</option>
+                <option value="On Leave">On Leave</option>
+                <option value="Graduated">Graduated</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+
+              <button id="resetFiltersBtn" type="button" class="btn btn-sm btn-secondary">Reset</button>
+            </div>
+          </div>
+
+          <!-- Bulk Action Bar -->
+          <div id="bulkActionBar" class="bulk-bar">
+            <span id="bulkSelectedCount">0 selected</span>
+            <button id="bulkDeleteBtn" type="button" class="btn btn-sm btn-danger">Delete Selected</button>
+          </div>
+
+          <!-- Table -->
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:44px;"><input id="selectAllStudents" type="checkbox" class="checkbox" aria-label="Select all students on page" /></th>
+                  <th class="sortable" data-sort="name">Student <span class="sort-indicator">↕</span></th>
+                  <th class="sortable" data-sort="id">Student ID <span class="sort-indicator">↕</span></th>
+                  <th class="sortable" data-sort="department">Department <span class="sort-indicator">↕</span></th>
+                  <th class="sortable" data-sort="semester">Sem <span class="sort-indicator">↕</span></th>
+                  <th class="sortable" data-sort="attendance">Attendance <span class="sort-indicator">↕</span></th>
+                  <th class="sortable" data-sort="gpa">GPA <span class="sort-indicator">↕</span></th>
+                  <th>Status &amp; Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody"></tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination-bar">
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+              <span id="paginationInfo">Showing 0 students</span>
+              <select id="pageSizeSelect" class="form-control form-control-sm" style="width:auto;height:30px;">
+                <option value="6">6 / page</option>
+                <option value="8" selected>8 / page</option>
+                <option value="15">15 / page</option>
+                <option value="50">50 / page</option>
+              </select>
+            </div>
+            <div id="paginationControls" class="pagination-controls"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>&copy; 2026 EduCore University Student Management System</span>
+        <span>Tip: Click any column heading to sort</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Quick Edit Student Modal -->
+  <div id="quickEditModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="quickModalTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h2 id="quickModalTitle" class="modal-title">Edit Student Details</h2>
+        <button type="button" class="btn-icon" data-modal-close aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="quickEditForm" novalidate>
+        <input type="hidden" id="qeId" />
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="qeFirstName">First Name <span class="required">*</span></label>
+              <input id="qeFirstName" type="text" class="form-control" required />
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="qeLastName">Last Name <span class="required">*</span></label>
+              <input id="qeLastName" type="text" class="form-control" required />
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="qeEmail">Email <span class="required">*</span></label>
+              <input id="qeEmail" type="email" class="form-control" required />
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="qePhone">Phone</label>
+              <input id="qePhone" type="tel" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="qeDepartment">Department</label>
+              <select id="qeDepartment" class="form-control">
+                <option value="Computer Science">Computer Science</option>
+                <option value="Data Science">Data Science</option>
+                <option value="Electrical Engineering">Electrical Engineering</option>
+                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                <option value="Business Administration">Business Administration</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="qeProgram">Program</label>
+              <input id="qeProgram" type="text" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="qeSemester">Semester</label>
+              <select id="qeSemester" class="form-control">
+                <option value="1">Semester 1</option>
+                <option value="2">Semester 2</option>
+                <option value="3">Semester 3</option>
+                <option value="4">Semester 4</option>
+                <option value="5">Semester 5</option>
+                <option value="6">Semester 6</option>
+                <option value="7">Semester 7</option>
+                <option value="8">Semester 8</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="qeStatus">Status</label>
+              <select id="qeStatus" class="form-control">
+                <option value="Active">Active</option>
+                <option value="On Leave">On Leave</option>
+                <option value="Graduated">Graduated</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="qeGpa">GPA (0.00 – 4.00)</label>
+              <input id="qeGpa" type="number" step="0.01" min="0" max="4" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="qeAttendance">Attendance (%)</label>
+              <input id="qeAttendance" type="number" min="0" max="100" class="form-control" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer" style="justify-content:space-between;">
+          <a id="qeFullFormLink" href="form.html" class="btn btn-sm btn-soft">Open Full Profile Form</a>
+          <div style="display:flex;gap:10px;">
+            <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal">
+      <div class="modal-body" style="padding-top:28px;">
+        <div class="delete-icon-circle">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+        </div>
+        <h2 id="deleteModalTitle" class="modal-title" style="margin-bottom:8px;">Delete Student Record?</h2>
+        <p style="font-size:14px;color:var(--color-text-secondary);">
+          Are you sure you want to permanently remove <strong id="deleteStudentName">this student</strong>? This action will also delete associated grade records.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+        <button id="confirmDeleteBtn" type="button" class="btn btn-danger">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../static/js/store.js"></script>
+  <script src="../../static/js/api.js"></script>
+  <script src="../../static/js/validation.js"></script>
+  <script src="../../static/js/main.js"></script>
+  <script src="../../static/js/pages/students.js"></script>
+</body>
+</html>

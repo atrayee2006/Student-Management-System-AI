@@ -1,0 +1,16 @@
+# Core Framework
+Flask>=3.1.0
+Werkzeug>=3.1.0
+
+# MySQL Database Driver
+mysql-connector-python>=9.2.0
+
+# Environment & Configuration
+python-dotenv>=1.0.1
+
+# Security & Image Uploads
+Flask-WTF>=1.2.2
+Pillow>=11.1.0
+
+# Testing
+pytest>=8.3.0
